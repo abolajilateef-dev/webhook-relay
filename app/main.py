@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.config import settings
-from app.routes import health, ingest, webhooks
+from app.routes import events, health, ingest, webhooks
 
 
 @asynccontextmanager
@@ -29,4 +29,5 @@ app = FastAPI(title="Webhook Relay", version="0.1.0", lifespan=lifespan)
 
 app.include_router(health.router)
 app.include_router(webhooks.router)
+app.include_router(events.router)
 app.include_router(ingest.router)
