@@ -126,25 +126,3 @@ $ pytest -q
 ```
 
 Covers HMAC verification (valid, invalid, missing), ingest dedup, orphan re-enqueue, filter miss, unknown `api_key`, and the worker's retry behavior across `4xx`, `5xx`, timeouts, and network errors — plus max-attempt exhaustion and the already-delivered skip path.
-
-## Status
-
-Built as a code sample for the MLH Fellowship Software Engineering track (Winter 2027 cohort). Build progress is visible in the commit history.
-
-- [x] Phase 1 — Scaffolding, local infra, DB schema, env config
-- [x] Phase 2 — Ingest endpoint: HMAC verification, filter, dedup, enqueue
-- [x] Phase 3 — Worker: forward with exponential backoff, delivery log, `/webhooks/{id}/events`
-
-Deployment is deferred. `Dockerfile` and `render.yaml` describe the target topology (Render web + Render worker + Neon Postgres + Upstash Redis), but the free-tier configuration requires compressing web + worker into a single Python process. That consolidation lives in a follow-up branch; the architecture in this repo remains the two-process design that production would use.
-
-## Known limitations
-
-- Single admin bearer token for webhook configuration — not multi-tenant. Correct scope for a personal relay.
-- At-least-once delivery, not exactly-once. Downstream services dedupe via the `X-Relay-Event-Id` header on every outbound POST.
-- Filter rules are intentionally simple: header-name/value match plus event-type match. No DSL.
-- No rate limiting, Prometheus metrics, or OpenTelemetry wiring — out of scope for this pass.
-- Not currently hosted publicly; `docker compose up` is the only demo path right now.
-
-## License
-
-MIT.
